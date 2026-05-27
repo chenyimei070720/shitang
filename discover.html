@@ -1,0 +1,355 @@
+<!DOCTYPE html><html class="light" lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>食堂评选 - Canteen Critic</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary-container": "#f97316",
+                    "on-error": "#ffffff",
+                    "secondary-fixed": "#b6ebfe",
+                    "tertiary-container": "#c49200",
+                    "on-primary-fixed": "#341100",
+                    "on-secondary": "#ffffff",
+                    "on-primary": "#ffffff",
+                    "surface-bright": "#f8f9ff",
+                    "tertiary-fixed-dim": "#f9bd22",
+                    "inverse-primary": "#ffb690",
+                    "on-surface-variant": "#584237",
+                    "primary": "#9d4300",
+                    "primary-fixed-dim": "#ffb690",
+                    "on-primary-container": "#582200",
+                    "on-secondary-fixed": "#001f28",
+                    "surface-dim": "#cbdbf5",
+                    "inverse-on-surface": "#eaf1ff",
+                    "surface-container-low": "#eff4ff",
+                    "outline-variant": "#e0c0b1",
+                    "error": "#ba1a1a",
+                    "secondary-fixed-dim": "#9acee1",
+                    "surface-container-highest": "#d3e4fe",
+                    "inverse-surface": "#213145",
+                    "background": "#f8f9ff",
+                    "on-secondary-container": "#34697a",
+                    "surface-container-high": "#dce9ff",
+                    "surface-container-lowest": "#ffffff",
+                    "on-error-container": "#93000a",
+                    "on-surface": "#0b1c30",
+                    "secondary": "#306576",
+                    "error-container": "#ffdad6",
+                    "outline": "#8c7164",
+                    "tertiary": "#795900",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary-fixed-variant": "#114d5d",
+                    "on-primary-fixed-variant": "#783200",
+                    "primary-fixed": "#ffdbca",
+                    "on-tertiary-container": "#422f00",
+                    "surface-variant": "#d3e4fe",
+                    "on-background": "#0b1c30",
+                    "on-tertiary-fixed": "#261a00",
+                    "surface-tint": "#9d4300",
+                    "surface": "#f8f9ff",
+                    "surface-container": "#e5eeff",
+                    "on-tertiary-fixed-variant": "#5c4300",
+                    "secondary-container": "#b3e8fb",
+                    "tertiary-fixed": "#ffdf9f"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "xl": "64px",
+                    "sm": "16px",
+                    "md": "24px",
+                    "xs": "8px",
+                    "base": "4px",
+                    "lg": "40px",
+                    "margin-desktop": "auto",
+                    "gutter": "20px",
+                    "margin-mobile": "16px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Manrope"],
+                    "label-md": ["Inter"],
+                    "headline-xl": ["Manrope"],
+                    "label-sm": ["Inter"],
+                    "body-md": ["Inter"],
+                    "headline-lg-mobile": ["Manrope"],
+                    "body-lg": ["Inter"],
+                    "headline-lg": ["Manrope"]
+            },
+            "fontSize": {
+                    "headline-md": ["20px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                    "label-md": ["14px", {"lineHeight": "1.4", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                    "headline-xl": ["40px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-sm": ["12px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "1.3", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.25", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .filter-shadow { box-shadow: 0px 4px 20px rgba(15, 23, 42, 0.05); }
+        .card-hover:hover { box-shadow: 0px 8px 30px rgba(15, 23, 42, 0.08); transform: translateY(-2px); transition: all 0.2s ease-in-out; }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md">
+<!-- TopNavBar -->
+<header class="bg-surface-container-lowest dark:bg-inverse-surface border-b border-outline-variant dark:border-outline shadow-sm sticky top-0 z-50">
+<div class="flex justify-between items-center px-lg py-md w-full max-w-[1200px] mx-auto">
+<div class="flex items-center gap-md">
+<a href="index.html" class="font-headline-lg text-headline-lg font-bold text-primary dark:text-primary-fixed-dim">Canteen Critic</a>
+<div class="hidden md:flex items-center gap-md ml-lg">
+<a class="font-label-md text-label-md text-primary dark:text-primary-fixed-dim border-b-2 border-primary pb-1 hover:text-primary-container dark:hover:text-primary-fixed transition-colors duration-200" href="index.html">探索食堂</a>
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-surface-variant hover:text-primary-container dark:hover:text-primary-fixed transition-colors duration-200" href="discover.html">最新评价</a>
+</div>
+</div>
+<div class="flex items-center gap-md">
+<div class="relative hidden sm:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="pl-10 pr-4 py-2 bg-surface-container-low border border-outline-variant rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-container w-64 text-sm" placeholder="搜索食堂..." type="text">
+</div>
+<button class="bg-primary-container text-on-primary font-bold px-md py-2 rounded-lg active:scale-95 duration-100 transition-transform">发布评价</button>
+</div>
+</div>
+</header>
+<main class="max-w-[1200px] mx-auto px-md py-lg flex flex-col md:flex-row gap-lg">
+<!-- Sidebar Filters -->
+<aside class="w-full md:w-72 shrink-0">
+<div class="bg-surface-container-lowest p-md rounded-xl border border-outline-variant filter-shadow sticky top-32">
+<div class="flex items-center justify-between mb-md">
+<h2 class="font-headline-md text-headline-md">筛选条件</h2>
+<button class="text-primary font-label-sm text-label-sm">重置</button>
+</div>
+<!-- Rating Filter -->
+<div class="mb-lg">
+<h3 class="font-label-md text-label-md mb-sm text-on-surface-variant uppercase tracking-wider">星级评分</h3>
+<div class="space-y-sm">
+<label class="flex items-center gap-xs cursor-pointer group">
+<input class="text-primary focus:ring-primary-container" name="rating" type="radio">
+<span class="text-tertiary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined">star</span>
+</span>
+<span class="text-sm">4.0+ 以上</span>
+</label>
+<label class="flex items-center gap-xs cursor-pointer group">
+<input class="text-primary focus:ring-primary-container" name="rating" type="radio">
+<span class="text-tertiary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined">star</span>
+<span class="material-symbols-outlined">star</span>
+</span>
+<span class="text-sm">3.0+ 以上</span>
+</label>
+</div>
+</div>
+<!-- Labels Filter -->
+<div class="mb-lg">
+<h3 class="font-label-md text-label-md mb-sm text-on-surface-variant uppercase tracking-wider">分类标签</h3>
+<div class="flex flex-wrap gap-xs">
+<button class="px-3 py-1.5 rounded-full bg-secondary-container text-on-secondary-container text-xs font-medium border border-transparent hover:border-secondary">性价比高</button>
+<button class="px-3 py-1.5 rounded-full bg-surface-container-high text-on-surface-variant text-xs font-medium border border-outline-variant hover:border-primary transition-colors">出餐快</button>
+<button class="px-3 py-1.5 rounded-full bg-surface-container-high text-on-surface-variant text-xs font-medium border border-outline-variant hover:border-primary transition-colors">环境优雅</button>
+<button class="px-3 py-1.5 rounded-full bg-surface-container-high text-on-surface-variant text-xs font-medium border border-outline-variant hover:border-primary transition-colors">川味</button>
+<button class="px-3 py-1.5 rounded-full bg-surface-container-high text-on-surface-variant text-xs font-medium border border-outline-variant hover:border-primary transition-colors">粤系</button>
+<button class="px-3 py-1.5 rounded-full bg-surface-container-high text-on-surface-variant text-xs font-medium border border-outline-variant hover:border-primary transition-colors">清真</button>
+</div>
+</div>
+<!-- Distance Filter -->
+<div class="mb-md">
+<h3 class="font-label-md text-label-md mb-sm text-on-surface-variant uppercase tracking-wider">距离 (1km内)</h3>
+<input class="w-full h-2 bg-surface-container-high rounded-lg appearance-none cursor-pointer accent-primary-container" max="5000" min="0" step="500" type="range">
+<div class="flex justify-between mt-2 text-xs text-on-surface-variant">
+<span class="">500m</span>
+<span class="">5km</span>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Search Results -->
+<section class="flex-1">
+<div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-md mb-lg">
+<div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface">发现食堂</h1>
+<p class="text-on-surface-variant">为您找到 24 个校内就餐点</p>
+</div>
+<div class="flex items-center gap-sm">
+<span class="text-sm font-medium text-on-surface-variant">排序:</span>
+<div class="relative">
+<select class="appearance-none bg-surface-container-lowest border border-outline-variant rounded-lg px-md py-2 pr-10 text-sm focus:ring-2 focus:ring-primary-container outline-none cursor-pointer">
+<option>最高评分</option>
+<option>最多评价</option>
+<option>距离最近</option>
+</select>
+<span class="material-symbols-outlined absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none">expand_more</span>
+</div>
+</div>
+</div>
+<!-- Bento/Grid Content -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-md">
+<!-- Card 1 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden card-hover flex flex-col">
+<div class="relative h-48">
+<img class="w-full h-full object-cover" data-alt="A brightly lit modern university canteen with high ceilings and wooden tables. The atmosphere is vibrant and clean with soft natural light streaming through large glass windows. A diverse range of gourmet food stalls are visible in the background, creating an appetizing and academic-focused marketplace feel." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBHTZouGXcjv-zKjtP8I6mSlcWrGD52AyAy9ZY5f9PRyGkmwKxXzxRRBKDyFzFz3FaLouPjYmx-1DYFK2M9_LltXIyCqQXQogbLlswOkKHyybi8y9seiUoPy05WGbxZpDiKn6_URqPDyqkNkMQXOeDNJvchrepEfGz12SiJrL6pCXRPaymLL6HZ92l4BL_Pca1Ueb__G0kuasukDK7pA5fvHyN2iRrC7ZLQP0Oh2XzR-0WasE9Pl4tFGbtfrMplnnsdKRWXWeUt-A">
+<div class="absolute top-3 right-3 bg-surface-container-lowest/90 backdrop-blur px-2 py-1 rounded-lg flex items-center gap-1 shadow-sm">
+<span class="material-symbols-outlined text-tertiary text-lg" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-bold text-sm">4.8</span>
+</div>
+</div>
+<div class="p-md flex flex-col flex-1">
+<div class="flex justify-between items-start mb-xs">
+<h3 class="font-headline-md text-headline-md text-on-surface">学五食堂 (主楼店)</h3>
+<span class="text-primary font-bold text-sm">¥25/人</span>
+</div>
+<p class="text-on-surface-variant text-sm mb-md flex-1">以传统八大菜系著称，特别是午餐时段的川味小炒深受教授与学生喜爱。环境安静，适合午间小憩。</p>
+<div class="flex flex-wrap gap-xs mb-md">
+<span class="px-2 py-1 bg-secondary-container/10 text-secondary text-[10px] font-bold rounded uppercase">经典川菜</span>
+<span class="px-2 py-1 bg-secondary-container/10 text-secondary text-[10px] font-bold rounded uppercase">环境优雅</span>
+<span class="px-2 py-1 bg-secondary-container/10 text-secondary text-[10px] font-bold rounded uppercase">有Wi-Fi</span>
+</div>
+<a class="block w-full border-1.5 border-secondary text-secondary font-bold py-2 rounded-lg hover:bg-secondary hover:text-white transition-all text-sm text-center" href="canteen-detail.html">查看详情</a>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden card-hover flex flex-col">
+<div class="relative h-48">
+<img class="w-full h-full object-cover" data-alt="Close-up of a beautifully plated Chinese meal featuring steaming dumplings and stir-fried greens on a ceramic plate. The lighting is warm and directional, highlighting the textures of the food. The background is a slightly blurred, high-end canteen environment with deep teal and wood accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAFbdaAmI-pUiSTfY06P_HdVxD-5Fj9-aYWN6nNP2ygL5GiIrOuIz6c1xVnQ1eI6kne5x3Swx_b-mGaCsG8TcLDGqG097h7ZlhKcUB8lcYpZMeHi5wyEGPTBx9Ss80wDv_Ub0a__1ov7_VyIwoObEvT5s4Nkp7QslnESi0JXq14Ql5-rFiZkvRb9EIWIswnNU7O3zoin_qvGTqHcPs6y2pDViHQvmXGZnCaF3ntmtxUygi_LuF94HAK4GF8-AgScWTWvOkORGr_Kw">
+<div class="absolute top-3 right-3 bg-surface-container-lowest/90 backdrop-blur px-2 py-1 rounded-lg flex items-center gap-1 shadow-sm">
+<span class="material-symbols-outlined text-tertiary text-lg" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-bold text-sm">4.5</span>
+</div>
+</div>
+<div class="p-md flex flex-col flex-1">
+<div class="flex justify-between items-start mb-xs">
+<h3 class="font-headline-md text-headline-md text-on-surface">西苑风味餐厅</h3>
+<span class="text-primary font-bold text-sm">¥18/人</span>
+</div>
+<p class="text-on-surface-variant text-sm mb-md flex-1">主打快速窗口，招牌肉夹馍与手擀面是赶课学生的最佳选择。性价比极高，出餐速度平均不到2分钟。</p>
+<div class="flex flex-wrap gap-xs mb-md">
+<span class="px-2 py-1 bg-secondary-container/10 text-secondary text-[10px] font-bold rounded uppercase">出餐极快</span>
+<span class="px-2 py-1 bg-secondary-container/10 text-secondary text-[10px] font-bold rounded uppercase">面点专家</span>
+<span class="px-2 py-1 bg-secondary-container/10 text-secondary text-[10px] font-bold rounded uppercase">高性价比</span>
+</div>
+<a class="block w-full border-1.5 border-secondary text-secondary font-bold py-2 rounded-lg hover:bg-secondary hover:text-white transition-all text-sm text-center" href="canteen-detail.html">查看详情</a>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden card-hover flex flex-col">
+<div class="relative h-48">
+<img class="w-full h-full object-cover" data-alt="A modern salad bar in a university dining hall with a wide variety of fresh greens, colorful vegetables, and healthy proteins. The layout is clean and minimalist with stainless steel and glass elements. Bright, natural lighting emphasizes the freshness and health-conscious aesthetic of the space." src="https://lh3.googleusercontent.com/aida-public/AB6AXuADrzdMdZtQYrMGmHRcy-afclbuItCF_-2xaFXZsxVkfc041bzKW1O6mExWYTAT3DBKwJn2lz2vnTZLD1s_JOlv1DUI-3OTC4uH1AWDbCkMsFCUFqudKLCMhhMcMcK-tEGk-CjN1zdmleXXBl1uCbebHIqSECeTS6f1Xhcf8E03nYM-_BtpxUAArYvdcISCs2-5yb2uT-LFOQRW_6gR3IFbcrjMF-Y4MhhvA8Czf6EI3ggvrmRQBYTOwG4hYWHnIY-M_xULtucDJA">
+<div class="absolute top-3 right-3 bg-surface-container-lowest/90 backdrop-blur px-2 py-1 rounded-lg flex items-center gap-1 shadow-sm">
+<span class="material-symbols-outlined text-tertiary text-lg" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-bold text-sm">4.2</span>
+</div>
+</div>
+<div class="p-md flex flex-col flex-1">
+<div class="flex justify-between items-start mb-xs">
+<h3 class="font-headline-md text-headline-md text-on-surface">健康谷物坊</h3>
+<span class="text-primary font-bold text-sm">¥32/人</span>
+</div>
+<p class="text-on-surface-variant text-sm mb-md flex-1">专为健身人群设计的轻食餐厅，提供热量标注明确的减脂套餐。食材每日新鲜采购，口感清爽不油腻。</p>
+<div class="flex flex-wrap gap-xs mb-md">
+<span class="px-2 py-1 bg-secondary-container/10 text-secondary text-[10px] font-bold rounded uppercase">低卡健康</span>
+<span class="px-2 py-1 bg-secondary-container/10 text-secondary text-[10px] font-bold rounded uppercase">有机食材</span>
+</div>
+<a class="block w-full border-1.5 border-secondary text-secondary font-bold py-2 rounded-lg hover:bg-secondary hover:text-white transition-all text-sm text-center" href="canteen-detail.html">查看详情</a>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden card-hover flex flex-col">
+<div class="relative h-48">
+<img class="w-full h-full object-cover" data-alt="An atmospheric evening view of a university cafe and restaurant with warm amber lighting and stylish interior design. Modern furniture and subtle artistic decorations create a cozy yet professional atmosphere for academic discussions or evening dinner meetings." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDYjkkoL8CnOyV-V875XvLFYG-QIJ1B_vRTev7yFSmCGuvIZtvVxmzvfcU7VrXAWmfk7dX2XlLcvJOFMSVutLYxWQlPJ1B9Myw-7i43nGXNEQVyuBJyKJI0D1fRTLAZo15uYP_pn34oPIpmDnhGHdvnQXezdmko0BR9MRcCuRS0bdouMeCFg-LnIToRRrmbs0vXAsGBXVkOryDxAdPjNXwSJ2n041mFJGZOerUId27jNOu2olAmsqJUYueKM_JE4YGRVQIaSMddkg">
+<div class="absolute top-3 right-3 bg-surface-container-lowest/90 backdrop-blur px-2 py-1 rounded-lg flex items-center gap-1 shadow-sm">
+<span class="material-symbols-outlined text-tertiary text-lg" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-bold text-sm">4.9</span>
+</div>
+</div>
+<div class="p-md flex flex-col flex-1">
+<div class="flex justify-between items-start mb-xs">
+<h3 class="font-headline-md text-headline-md text-on-surface">教授沙龙 (南区)</h3>
+<span class="text-primary font-bold text-sm">¥60/人</span>
+</div>
+<p class="text-on-surface-variant text-sm mb-md flex-1">提供正式的围桌点餐服务，适合学术研讨后的正式聚餐。氛围静谧，提供多款精品手冲咖啡与甜点。</p>
+<div class="flex flex-wrap gap-xs mb-md">
+<span class="px-2 py-1 bg-secondary-container/10 text-secondary text-[10px] font-bold rounded uppercase">商务聚餐</span>
+<span class="px-2 py-1 bg-secondary-container/10 text-secondary text-[10px] font-bold rounded uppercase">精品咖啡</span>
+</div>
+<a class="block w-full border-1.5 border-secondary text-secondary font-bold py-2 rounded-lg hover:bg-secondary hover:text-white transition-all text-sm text-center" href="canteen-detail.html">查看详情</a>
+</div>
+</div>
+</div>
+<!-- Pagination -->
+<div class="mt-xl flex justify-center gap-xs">
+<button class="w-10 h-10 rounded-lg border border-outline-variant flex items-center justify-center hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="w-10 h-10 rounded-lg bg-primary text-on-primary font-bold">1</button>
+<button class="w-10 h-10 rounded-lg border border-outline-variant flex items-center justify-center hover:bg-surface-container-high transition-colors font-medium">2</button>
+<button class="w-10 h-10 rounded-lg border border-outline-variant flex items-center justify-center hover:bg-surface-container-high transition-colors font-medium">3</button>
+<span class="flex items-center px-2">...</span>
+<button class="w-10 h-10 rounded-lg border border-outline-variant flex items-center justify-center hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-high dark:bg-surface-dim border-t border-outline-variant mt-xl">
+<div class="flex flex-col md:flex-row justify-between items-center px-lg py-xl w-full max-w-[1200px] mx-auto gap-md">
+<div>
+<span class="font-headline-md text-headline-md font-bold text-on-surface">Canteen Critic</span>
+<p class="text-on-surface-variant text-sm mt-1">© 2024 Canteen Critic. All rights reserved.</p>
+</div>
+<div class="flex flex-wrap justify-center gap-md">
+<a class="font-label-sm text-label-sm text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed underline" href="index.html">关于我们</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed underline" href="index.html">联系我们</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed underline" href="index.html">隐私政策</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed underline" href="index.html">学校门户</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed underline" href="index.html">校园地图</a>
+</div>
+</div>
+</footer>
+<script>
+        // Simple micro-interaction for active rating selection
+        const ratingLabels = document.querySelectorAll('input[name="rating"]');
+        ratingLabels.forEach(label => {
+            label.addEventListener('change', (e) => {
+                // Future implementation for filtering logic
+            });
+        });
+
+        // Search interaction
+        const searchInput = document.querySelector('input[type="text"]');
+        searchInput.addEventListener('focus', () => {
+            searchInput.parentElement.classList.add('ring-2', 'ring-primary-container');
+        });
+        searchInput.addEventListener('blur', () => {
+            searchInput.parentElement.classList.remove('ring-2', 'ring-primary-container');
+        });
+    </script>
+
+
+</body></html>
